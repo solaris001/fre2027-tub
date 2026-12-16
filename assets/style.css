@@ -59,6 +59,10 @@ a.card:hover { border-color: var(--accent); }
   border: 2px dashed var(--line); border-radius: var(--radius); color: var(--muted);
 }
 .placeholder.hero { min-height: 320px; margin-top: 32px; }
+.hero-video {
+  display: block; width: min(360px, 100%); aspect-ratio: 9 / 16; margin: 32px auto 0;
+  border-radius: var(--radius); background: #000;
+}
 .placeholder.avatar { min-height: 0; aspect-ratio: 1; border-radius: 50%; width: 140px; margin: 0 auto 14px; }
 .person { text-align: center; }
 table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 16px; }
