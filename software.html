@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software · TU Berlin Field Robot</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Software</h1>
+    <p class="lead">ROS 2 Jazzy in Docker on the robot, our own firmware on the microcontroller, and a
+      simulation to develop without the hardware.</p>
+
+    <h2>Building blocks</h2>
+    <div class="grid">
+      <div class="card"><h3>Firmware</h3><p>Controls all eight motor drivers, reports their feedback and stops the robot if the link to the computer is lost.</p></div>
+      <div class="card"><h3>Kinematics</h3><p>Turns “drive at this speed along this curve” into four steering angles and four wheel speeds.</p></div>
+      <div class="card"><h3>Perception</h3><p>Detects crop rows in the lidar scan. Camera-based detection is being built for the individual tasks.</p></div>
+      <div class="card"><h3>Localization</h3><p>Combines wheel odometry with a camera gyroscope in an extended Kalman filter. The competition tasks do not allow GNSS.</p></div>
+      <div class="card"><h3>Navigation</h3><p>Lidar-based row following and coverage driving patterns.</p></div>
+      <div class="card"><h3>Simulation</h3><p>The rover in Gazebo Harmonic, using the robot model exported from our CAD.</p></div>
+      <div class="card"><h3>Dashboard</h3><p>A browser interface to see what the robot sees and to operate it.</p></div>
+      <div class="card"><h3>Task packages</h3><p>One ROS 2 package per competition task, built on top of the shared blocks above.</p></div>
+    </div>
+
+    <h2>Code</h2>
+    <div class="placeholder">We plan to publish our code once development is finished.<br>The link to the repository will appear here.</div>
+  </main>
+  <script src="assets/layout.js"></script>
+</body>
+</html>

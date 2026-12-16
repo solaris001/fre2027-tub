@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronics · TU Berlin Field Robot</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Electronics</h1>
+    <p class="lead">A Linux computer does the thinking, a microcontroller does the real-time work, and two
+      separate buses talk to the eight motor drivers.</p>
+
+    <h2>Architecture</h2>
+    <div class="flow">
+      <div>Lidar and depth cameras</div>
+      <span>↓ Ethernet</span>
+      <div><strong>Raspberry Pi 4</strong><br>ROS 2: perception, navigation, kinematics</div>
+      <span>↓ USB</span>
+      <div><strong>STM32 Nucleo-G474RE</strong><br>Real-time motor control and watchdog</div>
+      <span>↓ two RS485 buses</span>
+      <div>4 × steering servo &nbsp;·&nbsp; 4 × drive motor driver</div>
+    </div>
+
+    <h2>Components</h2>
+    <table>
+      <tr><th>Main computer</th><td>Raspberry Pi 4, Ubuntu Server 24.04</td></tr>
+      <tr><th>Co-processor</th><td>Jetson Nano 2GB for vision (integration planned)</td></tr>
+      <tr><th>Microcontroller</th><td>STM32 Nucleo-G474RE</td></tr>
+      <tr><th>Steering drivers</th><td>4 × MKS SERVO57D (RS485)</td></tr>
+      <tr><th>Drive drivers</th><td>4 × BLD-305S (Modbus RTU over RS485)</td></tr>
+      <tr><th>Lidar</th><td>SICK TiM571</td></tr>
+      <tr><th>Cameras</th><td>2 × FRAMOS D435e GigE depth cameras</td></tr>
+      <tr><th>Battery</th><td>24 V / 25 Ah LiFePO₄</td></tr>
+    </table>
+
+    <h2>Safety</h2>
+    <ul class="text">
+      <li>A physical emergency stop cuts power to all motor drivers, while the computers stay on.</li>
+      <li>The microcontroller commands zero speed if it hears nothing from the computer for 200 ms, and disables the drivers after 5 s.</li>
+      <li>The ROS 2 software has its own command and feedback timeouts.</li>
+      <li>The robot boots with all drivers disabled. Motion has to be armed explicitly.</li>
+    </ul>
+
+    <h2>Wiring</h2>
+    <div class="placeholder">Wiring diagram and photos of the electronics</div>
+  </main>
+  <script src="assets/layout.js"></script>
+</body>
+</html>

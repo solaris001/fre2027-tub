@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware · TU Berlin Field Robot</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Hardware</h1>
+    <p class="lead">An aluminium rover on four legs, each with its own suspension, steering and drive motor.</p>
+    <div class="placeholder hero">CAD rendering of the rover</div>
+
+    <h2>At a glance</h2>
+    <table>
+      <tr><th>Frame</th><td>Aluminium, designed and built at TU Berlin</td></tr>
+      <tr><th>Suspension</th><td>Hydro-pneumatic</td></tr>
+      <tr><th>Drive</th><td>Four brushless DC motors with 20:1 gearboxes, one per wheel</td></tr>
+      <tr><th>Steering</th><td>Four closed-loop stepper servos with 30:1 worm gears, one per wheel</td></tr>
+      <tr><th>Wheelbase × track</th><td>Approx. 692 × 290 mm (between steering axes)</td></tr>
+      <tr><th>Wheel diameter</th><td>215 mm</td></tr>
+      <tr><th>Mass</th><td>Approx. 41 kg (from the CAD model)</td></tr>
+    </table>
+
+    <h2>How it steers</h2>
+    <p>The rover currently drives in double Ackermann mode: the front and rear wheels steer in opposite
+      directions around a shared turning centre. That allows much tighter turns than a car of the same
+      size, which matters at the end of a crop row.</p>
+    <div class="placeholder">Video or animation of the rover turning</div>
+
+    <h2>From CAD to simulation</h2>
+    <p>The mechanical design lives in Fusion 360. We export the robot model (geometry, masses, joints and
+      suspension) directly from it, and the same model is used by the control software and the simulator.</p>
+  </main>
+  <script src="assets/layout.js"></script>
+</body>
+</html>
